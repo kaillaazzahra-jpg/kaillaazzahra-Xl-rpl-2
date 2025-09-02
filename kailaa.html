@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendaftan Futsal Antar Sekolah</title>
+    <style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, lightblue, lightblue);
+    margin: 0;
+    padding: 0;
+  }
+
+  .form-container {
+    max-width: 600px;
+    background: #ffeef2;
+    margin: 30px auto;
+    padding: 25px 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  }
+
+  h1, h2, h3 {
+    text-align: center;
+    color: #333;
+  }
+
+  label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+    color: #444;
+  }
+
+  input[type="text"],
+  input[type="tel"],
+  input[type="email"],
+  input[type="file"],
+  select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    outline: none;
+    transition: border 0.3s ease;
+  }
+
+  input:focus, select:focus {
+    border-color: #007bff;
+  }
+
+  ol {
+    padding-left: 20px;
+  }
+
+  ol li {
+    margin: 6px 0;
+  }
+
+  .checkbox-container {
+    margin-top: 20px;
+  }
+
+  .checkbox-container label {
+    font-weight: normal;
+    display: flex;
+    align-items: center;
+  }
+
+  input[type="checkbox"] {
+    margin-right: 10px;
+  }
+
+  button[type="submit"] {
+    display: block;
+    width: 100%;
+    margin-top: 20px;
+    padding: 12px;
+    background: #007bff;
+    color: #fff;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+
+  button[type="submit"]:hover {
+    background: #0056b3;
+  }
+
+  p {
+    color: #555;
+    line-height: 1.5;
+  }
+</style>
+      <div class="form-container" id="form">
+    <h1>Formulir Pendaftaran Futsal Antar Sekolah</h1>
+
+    <form action="" method="POST" enctype="multipart/form-data">
+      <label for="nama_tim">Nama Tim:</label>
+      <h4>Contoh: MEDIEKAR_FC</h4>
+      <input type="text" name="nama_tim" id="nama_tim" required>
+
+      <label input="asal_sekolah">Asal Sekolah:</label>
+      <h4>Contoh: SMK MEDIA KARYA</h4>
+      <input type="text" name="asal_sekolah" id="asal_sekolah" required>
+
+      <label input="tingkatan_lomba">Tingkatan Lomba:</label>
+      <select name="tingkatan_lomba" id="tingkatan_lomba" required>
+        <option disabled selected value="">Pilih Tingkatan</option>
+        <option value="SMP">SMP</option>
+        <option value="SMA">SMA</option>
+        <option value="SMK">SMK</option>
+      </select>
+
+      <h3>Masukkan Nama Pemain (Minimal 5 Maksimal 7)</h3>
+      <ol>
+        <li><input type="text" name="pemain1"></li>
+        <li><input type="text" name="pemain2"></li>
+        <li><input type="text" name="pemain3"></li>
+        <li><input type="text" name="pemain4"></li>
+        <li><input type="text" name="pemain5"></li>
+        <li><input type="text" name="pemain6"></li>
+        <li><input type="text" name="pemain7"></li>
+      </ol>
+
+      <label for="wa">NoTelp:</label>
+      <input type="tel" name="wa" id="wa" required>
+
+      <label for="Email">Email aktif</label>
+      <input type="Email" name="Email" id="Email"
+      required>
+
+      <h2>Pembayaran</h2>
+      <label for="pembayaran">Pilih Metode Pembayaran:</label>
+      <select name="pembayaran" id="pembayaran" required>
+        <option value="">-- Pilih Metode --</option>
+        <option value="bank">Transfer Bank</option>
+        <option value="qris">QRIS</option>
+      </select>
+
+      <label for="bukti">Upload Bukti Pembayaran:</label>
+      <input type="file" name="bukti" id="bukti" accept="image/*" required>
+
+      <h2 id="syarat">Syarat & Ketentuan</h2>
+      <p>Peserta wajib berasal dari sekolah yang sama, jumlah pemain 5–7 orang, serta membayar biaya pendaftaran sesuai ketentuan.</p>
+
+      <h2 id="biaya">Biaya</h2>
+      <p>Biaya pendaftaran: Rp 250.000,- per tim (sudah termasuk konsumsi).</p>
+          
+             <button type="submit">Kirim Pendaftaran</button>
+        <div id="output"></div>
+  </div>
+  <script>
+  const form = document.getElementById("form"); 
+  const hasil = document.getElementById("output");
+
+  form.addEventListener("submit", function(e) {
+    e.preventDefault(); 
+    
+    const namaTim = document.getElementById("nama_tim").value;
+    const asalSekolah = document.getElementById("asal_sekolah").value;
+    const tingkatanLomba = document.getElementById("tingkatan_lomba").value;
+    const noTelp = document.getElementById("wa").value;
+    const email = document.getElementById("Email").value;
+    const metodePembayaran = document.getElementById("pembayaran").value;
+    
+    hasil.innerHTML = `
+      <div style="margin:30px auto; max-width:600px; background:#fff; padding:20px; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.15); text-align:center;">
+      <h2 style="text-align:center;">DATA PENDAFTAR</h2>
+      <p><b>Nama Tim:</b> ${namaTim}</p>
+      <p><b>Asal Sekolah:</b> ${asalSekolah}</p>
+      <p><b>Tingkatan Lomba:</b> ${tingkatanLomba}</p>
+      <p><b>noTelp:</b> ${noTelp}</p>
+      <p><b>email:</b> ${email}</p>
+      <p><b>Metode Pembayaran:</b> ${metodePembayaran}</p>
+    `;
+  });
+</script>
+  </script>
+</body>
+</html>
